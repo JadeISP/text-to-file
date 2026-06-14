@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="utf-8">
+        <title> Text to File</title>
+    </head>
+    <style>
+        #input {
+            position: absolute;
+            left: 20%;
+            top: 20%;
+            border: 1px solid black;
+            outline: 1px dotted green;
+            min-width: 50px;
+        }
+    </style>
+    <body>
+        <div role="input" id="input" contenteditable="true" aria-placeholder="Input text here"></div>
+        <br>
+        <button id="accept"> Enter </button>
+        <script>
+            const textBox = document.getElementById("input");
+            const button = document.getElementById("accept");
+
+            // had to use stackExchange for this, so thank you.
+            function downloadFile() {
+                const blob = new Blob([textBox.textContent], { type: "text" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "Save text";
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+
+            button.addEventListener("click", downloadFile)
+        </script>
+    </body>
+</html>
